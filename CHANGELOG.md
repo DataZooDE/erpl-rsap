@@ -2,6 +2,19 @@
 
 All notable changes to `rsap`. Calendar versioning, `YYYY.M.D`.
 
+## 2026.12.6
+
+Built on the current shim. 69 live checks pass against a4h (kernel 816), none
+skipped; `examples/run_both.sh` shows no differences across 47 lines against
+SAP's library; `R CMD check` reports only its two expected findings (1 WARNING,
+1 NOTE; see RELEASING.md).
+
+- **An explicit `erpl_io_timeout` stays in force after logon** (erpl-proto
+  #112). It used to bound only the logon; calls then waited without limit, the
+  SDK's default. Without the option, calls still wait as SAP's library does.
+- **A tRFC or qRFC call of any size, and bgRFC units, in the shim** (erpl-proto
+  #113).
+
 ## 2026.11.25
 
 Built on the current shim. 69 live checks pass against a4h (kernel 816), none
